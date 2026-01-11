@@ -6,5 +6,8 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface EmployeeRepository extends JpaRepository<EmployeeEntity, Long> {
+    // here we want to handle EmployeeEntity & id of this entity is of long type
+    //define custom methods
 
+//    List<EmployeeEntity> findByName(String name);
 }

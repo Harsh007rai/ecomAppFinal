@@ -1,18 +1,15 @@
 package com.codingshuttle.springbootwebtutorial.springbootwebtutorial.advices;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
-import jakarta.validation.constraints.Pattern;
+
 import lombok.Data;
 
 import java.time.LocalDateTime;
 
 @Data
 public class ApiResponse<T> {
-
-    @JsonFormat(pattern = "hh:mm:ss dd-MM-yyyy")
     private LocalDateTime timeStamp;
-    private T data;
-    private ApiError error;
+    private T data; // when there will be data then apiError will be null
+    private ApiError apiError;
 
     public ApiResponse() {
         this.timeStamp = LocalDateTime.now();
@@ -22,9 +19,8 @@ public class ApiResponse<T> {
         this();
         this.data = data;
     }
-
-    public ApiResponse(ApiError error) {
+    public ApiResponse(ApiError apiError) {
         this();
-        this.error = error;
+        this.apiError = apiError;
     }
 }
